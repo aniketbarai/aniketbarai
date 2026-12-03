@@ -1,4 +1,3 @@
-
 name: GitHub Trophies
 
 on:
@@ -32,7 +31,7 @@ jobs:
             user(login:$u) {
               name
               followers { totalCount }
-              repositories(privacy:PUBLIC) {
+              repositories(first:100, privacy:PUBLIC) {
                 totalCount
                 nodes {
                   stargazerCount
@@ -55,12 +54,12 @@ jobs:
           req = urllib.request.Request(
               "https://api.github.com/graphql",
               json.dumps({
-                  "query": query,
-                  "variables": {"u": login}
+                "query": query,
+                "variables": {"u": login}
               }).encode(),
               {
-                  "Authorization": "Bearer " + token,
-                  "Content-Type": "application/json"
+                "Authorization": "Bearer " + token,
+                "Content-Type": "application/json"
               }
           )
 
