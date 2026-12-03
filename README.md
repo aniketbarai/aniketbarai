@@ -117,6 +117,14 @@
 
 ---
 
+<h1 align="center">🏅 GitHub Trophies</h1>
+
+<p align="center">
+  <img src="trophies.svg" width="100%" />
+</p>
+
+---
+
 # ⚡ Random Dev Quote
 
 <p align="center">
