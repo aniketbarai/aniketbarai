@@ -101,10 +101,10 @@
 
 ---
 
-# 📈 Contribution Graph
+<h1 align="center">📈 Contribution Graph</h1>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=aniketbarai&theme=tokyo-night&hide_border=true"/>
+  <img width="100%" src="./activity-graph.svg" alt="Aniket Barai's contributions over the last 31 days"/>
 </p>
 
 ---
@@ -113,14 +113,6 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/aniketbarai/aniketbarai/output/github-contribution-grid-snake.svg" alt="Snake animation" />
-</p>
-
----
-
-# 🏅 GitHub Trophies
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=aniketbarai&theme=tokyonight&no-frame=true&row=1&column=7"/>
 </p>
 
 ---
