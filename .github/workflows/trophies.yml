@@ -1,0 +1,151 @@
+
+name: GitHub Trophies
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  trophies:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate Trophies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, html
+
+          login = os.environ["LOGIN"]
+          token = os.environ["GH_TOKEN"]
+
+          query = """
+          query($u:String!) {
+            user(login:$u) {
+              name
+              followers { totalCount }
+              repositories(privacy:PUBLIC) {
+                totalCount
+                nodes {
+                  stargazerCount
+                  forkCount
+                }
+              }
+              contributionsCollection {
+                totalCommitContributions
+                totalPullRequestContributions
+                totalIssueContributions
+                totalRepositoryContributions
+                contributionCalendar {
+                  totalContributions
+                }
+              }
+            }
+          }
+          """
+
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              json.dumps({
+                  "query": query,
+                  "variables": {"u": login}
+              }).encode(),
+              {
+                  "Authorization": "Bearer " + token,
+                  "Content-Type": "application/json"
+              }
+          )
+
+          data = json.load(urllib.request.urlopen(req))
+          if "errors" in data:
+              raise Exception(data["errors"])
+
+          user = data["data"]["user"]
+          repos = user["repositories"]["nodes"]
+          contrib = user["contributionsCollection"]
+
+          stars = sum(r["stargazerCount"] for r in repos)
+          forks = sum(r["forkCount"] for r in repos)
+
+          stats = [
+              ("Repositories", user["repositories"]["totalCount"]),
+              ("Total Stars", stars),
+              ("Total Forks", forks),
+              ("Followers", user["followers"]["totalCount"]),
+              ("Commits", contrib["totalCommitContributions"]),
+              ("Pull Requests", contrib["totalPullRequestContributions"]),
+              ("Issues", contrib["totalIssueContributions"]),
+              ("Contributions", contrib["contributionCalendar"]["totalContributions"])
+          ]
+
+          trophies = [
+              ("FIRST REPOSITORY", stats[0][1] >= 1),
+              ("REPOSITORY BUILDER", stats[0][1] >= 5),
+              ("STAR COLLECTOR", stars >= 10),
+              ("STAR LEGEND", stars >= 50),
+              ("FORK MASTER", forks >= 10),
+              ("COMMUNITY MEMBER", stats[3][1] >= 10),
+              ("COMMIT WARRIOR", stats[4][1] >= 100),
+              ("PULL REQUEST HERO", stats[5][1] >= 10),
+              ("ISSUE HUNTER", stats[6][1] >= 10),
+              ("CONTRIBUTION LEGEND", stats[7][1] >= 365)
+          ]
+
+          colors = ["#70a5fd", "#bf91f3", "#38bdae", "#f9c74f"]
+
+          svg = [
+              '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="monospace">',
+              '<rect width="900" height="480" rx="16" fill="#1a1b27"/>',
+              f'<text x="450" y="42" fill="#70a5fd" font-size="24" font-weight="bold" text-anchor="middle">{html.escape(login)} - GitHub Trophies</text>'
+          ]
+
+          for i, (name, value) in enumerate(stats):
+              x = 45 + (i % 4) * 210
+              y = 85 + (i // 4) * 90
+              svg.append(
+                  f'<rect x="{x}" y="{y}" width="190" height="65" rx="10" fill="#25283b" stroke="#414765"/>'
+                  f'<text x="{x+95}" y="{y+27}" text-anchor="middle" fill="#a9b1d6" font-size="12">{html.escape(name)}</text>'
+                  f'<text x="{x+95}" y="{y+51}" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="bold">{value:,}</text>'
+              )
+
+          svg.append('<text x="450" y="280" fill="#bf91f3" font-size="19" text-anchor="middle" font-weight="bold">UNLOCKED TROPHIES</text>')
+
+          for i, (name, unlocked) in enumerate(trophies):
+              x = 45 + (i % 5) * 165
+              y = 305 + (i // 5) * 75
+              color = colors[i % len(colors)] if unlocked else "#555b70"
+              symbol = "★" if unlocked else "🔒"
+
+              svg.append(
+                  f'<rect x="{x}" y="{y}" width="145" height="58" rx="10" fill="#25283b" stroke="{color}" stroke-width="1.5"/>'
+                  f'<text x="{x+72}" y="{y+22}" text-anchor="middle" font-size="17" fill="{color}">{symbol}</text>'
+                  f'<text x="{x+72}" y="{y+43}" text-anchor="middle" font-size="9" fill="{color}">{html.escape(name)}</text>'
+              )
+
+          unlocked_count = sum(1 for _, unlocked in trophies if unlocked)
+
+          svg.append(
+              f'<text x="450" y="466" fill="#a9b1d6" font-size="12" text-anchor="middle">Unlocked: {unlocked_count}/{len(trophies)} | Auto-updated every 12 hours</text>'
+          )
+
+          svg.append("</svg>")
+
+          with open("trophies.svg", "w") as f:
+              f.write("\n".join(svg))
+
+          PY
+
+      - name: Save Trophies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trophies.svg
+          git diff --cached --quiet || (git commit -m "Update GitHub trophies" && git push)
