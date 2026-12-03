@@ -1,6 +1,6 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F7FF,100:6C63FF&height=220&section=header&text=Aniket%20Barai&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38"/>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F0C29,35:6C63FF,70:00C6FF,100:00F7FF&height=260&section=header&text=Aniket%20Barai&fontSize=64&fontColor=ffffff&animation=twinkling&fontAlignY=36&desc=Software%20Developer%20%7C%20MERN%20Stack&descSize=20&descAlignY=58&stroke=00F7FF&strokeWidth=1" alt="Aniket Barai, Software Developer, MERN Stack" />
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=28&pause=1000&color=00F7FF&center=true&vCenter=true&width=800&lines=Aspiring+Software+Engineer;Full+Stack+Web+Developer;Java+%7C+MERN+%7C+AI+Explorer;Competitive+Programmer;Building+Projects+That+Matter" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=3000&pause=900&color=00F7FF&center=true&vCenter=true&width=800&height=60&lines=%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB+Software+Engineer;%F0%9F%8C%90+Full+Stack+Web+Developer;%E2%98%95+Java+%7C+MERN+Stack;%F0%9F%A7%A9+Competitive+Programmer;%F0%9F%9A%80+Building+Projects+That+Matter" alt="Software Engineer, Full Stack Web Developer, Java and MERN Stack, Competitive Programmer, Building Projects That Matter" />
 </p>
 
 <p align="center">
@@ -13,24 +13,25 @@
 
 ---
 
-# 💫 About Me
+<h1 align="center">💫 About Me</h1>
 
-<img align="right" alt="coding" width="320" src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif"/>
-
-### 👨‍💻 Who Am I?
-
-- 🎓 Diploma Student in **Computer Engineering**
-- 💻 Passionate about **Full Stack Web Development**
-- 🌱 Currently Learning **Java & Backend Development**
-- 🤖 Exploring **AI + Web Integration**
-- 🧩 Competitive Programmer on **CodeChef**
-- 🚀 Goal: Become a **Software Engineer**
-- ⚡ Fun Fact: I turn coffee ☕ into scalable code 💻
-
-<br/>
-<br/>
-
----
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <img width="200" alt="coding animation" src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MnIyeGtheWNtMnZtdm83azFuY2ZhdG9xYWRqYWl4eTI5bjVwZXh2cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3pHrwP0Lg9t8NqiLWY/giphy.gif"/>
+    </td>
+    <td width="45%">
+      <h3 align="center">👨‍💻 Who Am I?</h3>
+      <p>🎓 Diploma Student in <b>Computer Engineering</b></p>
+      <p>💻 <b>Full-Stack Web Developer</b></p>
+      <p>🤖 Exploring <b>AI</b></p>
+      <p>⚡ Fun Fact: I turn coffee ☕ into scalable code 💻</p>
+    </td>
+    <td align="center" width="30%">
+      <img width="260" alt="developer animation" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTB3YnV5czE3cjFuanRqdWdhcXN0NzR0YmkyMXVrb3h0cjh6Z2VkaCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/p4NLw3I4U0idi/giphy.gif"/>
+    </td>
+  </tr>
+</table>
 
 # 🚀 Tech Stack
 
@@ -38,21 +39,14 @@
 
 ## 💻 Languages
 
-<img src="https://skillicons.dev/icons?i=java,js,c,cpp,html,css,mysql,mongodb&theme=dark" />
-
----
+<img src="https://skillicons.dev/icons?i=java,js,c,cpp&theme=dark" />
 
 ## 🌐 Frontend
-
-<img src="https://skillicons.dev/icons?i=react,tailwind,vite&theme=dark" />
-
----
+<img src="https://skillicons.dev/icons?i=html,css,react,next,tailwind,vite&theme=dark" />
 
 ## ⚙️ Backend
 
 <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb,mysql&theme=dark" />
-
----
 
 ## 🛠️ Tools
 
@@ -66,12 +60,11 @@
 
 ```yaml
 🚀 Building Full Stack MERN Projects
-🧠 Improving DSA & Problem Solving
-🤖 Exploring AI + Web Development
-📚 Learning Backend Architecture
-💼 Preparing for Internship Opportunities
+🧠 Problem Solving
+🤖 Exploring AI
+📚 Learning Through Project
+💼 Preparing for Opportunities
 ```
-
 ---
 
 # 🏆 Featured Projects
@@ -80,9 +73,9 @@
 
 | 🚀 Project | 🔥 Description | ⚡ Tech |
 |------------|----------------|--------|
-| 🛍️ CraftonBags | Modern E-Commerce Platform | MERN Stack |
-| 🛡️ HackAware | Cyber Security Awareness Website | React + Node.js |
-| 🎉 WeddingBingo | Sponsored Event Management Project | Full Stack |
+| 🛍️ CraftonBags | Modern E-Commerce Platform | Full-Stack |
+| 🛡️ HackAware | Cyber Security Awareness Website | MERN |
+| 🎉 WeddingBingo | Sponsored Event Management Project | Full-Stack |
 | 🏦 Mini Banking App | OOP-Based Banking System | Java |
 
 
@@ -158,15 +151,13 @@
 
 ---
 
-# 🎯 2026 Goals
+# 🎯 2027 Goals
 
 ```diff
-+ 🚀 Crack Internship
++ 🚀 Learn through Projects
 + 🧠 Master Full Stack Development
-+ 💻 Build 10+ Real World Projects
 + 🌍 Contribute to Open Source
 + ⚡ Improve Competitive Programming
-+ 🤖 Build AI Integrated Applications
 ```
 
 ---
@@ -177,7 +168,7 @@
 <summary>DO NOT CLICK ❌</summary>
 
 ```txt
-Too late.
+Too late. You didn't listen mine??
 
 Now you're legally required
 to star my future projects ⭐
